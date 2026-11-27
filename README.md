@@ -31,7 +31,9 @@ A full in-game **Rules** panel is available from the button in the top-right.
 
 ## Saving
 
-Use **💾 Save** to download a `circuit-save.json` (your in-progress game plus results history), and **📂 Load** to read one back — there's also a *Load saved game* button on the start screen. Finished-game results still travel inside that JSON file; there's no separate in-app History panel. No browser storage is used: your data lives in a JSON file you control.
+Use **💾 Save** to download a `circuit-save.json` (your in-progress game plus results history), and **📂 Load** to read one back — there's also a *Load saved game* button on the start screen. Finished-game results still travel inside that JSON file; there's no separate in-app History panel.
+
+**Reloading is safe.** A game in progress is also kept in your browser's local storage, so reloading the page (or closing and reopening it) drops you straight back into it — mid-turn, exactly where you were. Hot-seat and vs-Computer games resume locally; online games rejoin automatically (see below). The saved copy is cleared when the game ends or when you press **↺ New game** (which asks you to confirm first). The 💾 Save file is still the way to keep a game permanently or move it to another device.
 
 ## Turn count
 
@@ -66,7 +68,14 @@ Online play is built into **`index.html`** — set **Player 2** to **🌐 Online
 3. Set **Runtime = Node**, **Build = `npm install`**, **Start = `npm start`**, **Instance = Free**, and create. (Or use **New → Blueprint** — the included `render.yaml` configures it automatically.)
 4. When live, share **https://<your-app>.onrender.com/** — one player Creates, the other Joins with the code.
 
-Notes: Render’s free tier sleeps after ~15 min idle (first visit then takes ~30–60s to wake), and in-progress online games live in server memory, so a restart ends them (just start a new code).
+### Reloads and disconnects
+- **Reload = rejoin.** Each browser keeps its seat in local storage. Reload the page, lose Wi-Fi for a moment, or reopen the browser, and you are put straight back into the same game.
+- **30-second grace period.** When a player drops, the other player sees a countdown banner. They can still finish their own turn; the game then waits. If the missing player isn't back within 30 seconds, the game ends with no winner.
+- **Host drops?** The server holds the latest game state, so the guest takes over running the game until the host returns. (While that happens, the host's secret contract is present in the guest's browser data.)
+- **Same game in two tabs:** the newest tab takes the seat; the older one shows a notice.
+- **↺ New game** in an online game ends it for both players straight away.
+
+Notes: Render’s free tier sleeps after ~15 min idle (first visit then takes ~30–60s to wake), and in-progress online games live in server memory, so a restart or redeploy ends them (just start a new code).
 
 ## Publish on GitHub Pages
 

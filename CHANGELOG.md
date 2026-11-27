@@ -2,6 +2,14 @@
 
 All notable design and gameplay changes, newest first. (Versions track the design iterations recorded in the GDD.)
 
+## v1.6 — Survive reloads & disconnects
+- **Local games resume on reload:** hot-seat and vs-Computer games are kept in `localStorage` and come back exactly where they stopped — mid-turn (no free re-roll), on the pass-the-device screen, or partway through the Computer's turn.
+- **Online games rejoin automatically:** each player holds a seat token in `localStorage`; the server keeps the latest full game state and replay frames, so a reload, a network drop or a reopened browser reclaims the seat.
+- **30-second disconnect countdown:** the connected player sees a banner counting down and can still finish their own turn. At 0 the game ends with no winner.
+- **Guest takeover:** if the host drops, the server hands the full state to the guest, who runs the game until the host is back (the host's secret contract is then visible in the guest's browser data).
+- **↺ New game** button (with confirm) leaves the current game; online it ends the game for both players. The waiting and reconnecting screens gain a **Cancel** button.
+- Same seat opened in a second tab: the newest tab wins, the older one shows a notice.
+
 ## v1.5 — Clear "can I seize this?" notices
 - The just-seized lock stays (a tile that just changed hands can't be seized back on the very next turn), but it is no longer silent. Previously the only hint was a greyed-out button reading "just changed hands — can't seize yet".
 - **The rule is now stated up front, because it changes strategy:** it appears on the start screen (before *Start Game*, in every mode), as a dedicated **🔒 The seize lock** entry in the Rules panel (who is blocked, for how long, and what that means for planning), and as a line in the first-turn hint toast. Previously it was a single ambiguous sentence in Rules and absent from the start screen.
